@@ -1,0 +1,80 @@
+# All secrets and environment-specific values come from environment variables.
+# See README.md for the full list.
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework   # correct https redirect URLs behind the Kubernetes ingress
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        secure: ${COOKIE_SECURE:true}
+        http-only: true
+        same-site: lax
+
+spring:
+  application:
+    name: component-report
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/component_report}
+    username: ${DB_USERNAME:component_report}
+    password: ${DB_PASSWORD:component_report}
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  security:
+    enabled: ${SSO_ENABLED:true}
+  aem:
+    environment: ${AEM_ENVIRONMENT:prod}
+    author-url: ${AEM_AUTHOR_URL:https://author-pXXXXX-eYYYYY.adobeaemcloud.com}
+    ims-token-url: ${AEM_IMS_TOKEN_URL:https://ims-na1.adobelogin.com/ims/token/v3}
+    client-id: ${AEM_CLIENT_ID:}
+    client-secret: ${AEM_CLIENT_SECRET:}
+    scopes: ${AEM_SCOPES:}
+    static-token: ${AEM_STATIC_TOKEN:}
+    root-paths: ${AEM_ROOT_PATHS:/content,/conf}
+    component-id-property: ${AEM_COMPONENT_ID_PROPERTY:componentId}
+    parallel-requests: ${AEM_PARALLEL_REQUESTS:8}
+    query-page-size: ${AEM_QUERY_PAGE_SIZE:500}
+  github:
+    api-url: ${GITHUB_API_URL:https://api.github.com}
+    token: ${GITHUB_TOKEN:}
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+    repositories: ${GITHUB_REPOSITORIES:}
+    include-paths: ${GITHUB_INCLUDE_PATHS:}
+    file-extensions: ${GITHUB_FILE_EXTENSIONS:tsx,jsx,ts,js,json}
+  scan:
+    nightly-cron: ${SCAN_NIGHTLY_CRON:0 0 2 * * *}
+    time-zone: ${SCAN_TIME_ZONE:America/New_York}
+    nightly-enabled: ${SCAN_NIGHTLY_ENABLED:true}
+    push-debounce-seconds: ${SCAN_PUSH_DEBOUNCE_SECONDS:600}
+
+---
+# Company SSO (OpenID Connect). Not loaded with the "local" profile.
+spring:
+  config:
+    activate:
+      on-profile: "!local"
+  security:
+    oauth2:
+      client:
+        registration:
+          sso:
+            client-id: ${SSO_CLIENT_ID:not-set}
+            client-secret: ${SSO_CLIENT_SECRET:not-set}
+            scope: openid,profile,email
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          sso:
+            issuer-uri: ${SSO_ISSUER_URI:}

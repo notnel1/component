@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+backend/src/main/resources/static/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo

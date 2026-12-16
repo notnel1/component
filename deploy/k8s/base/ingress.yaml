@@ -1,0 +1,24 @@
+# Assumes the AWS Load Balancer Controller. Swap the annotations if your
+# cluster uses another ingress controller (ask your platform team).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: component-report
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
+spec:
+  ingressClassName: alb
+  rules:
+    - host: component-report.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: component-report
+                port:
+                  name: http

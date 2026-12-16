@@ -1,0 +1,13 @@
+# Local development: no SSO, plain-HTTP cookies, nightly scan off.
+# Run with: SPRING_PROFILES_ACTIVE=local
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+app:
+  security:
+    enabled: false
+  scan:
+    nightly-enabled: false
+    push-debounce-seconds: 5
