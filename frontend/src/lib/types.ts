@@ -163,5 +163,8 @@ export interface Me {
   name: string;
   email: string | null;
   ssoEnabled: boolean;
+  /** With SSO on: false means people can view without signing in. */
+  enableLogin: boolean;
+  signedIn: boolean;
   aemAuthorUrl: string;
 }

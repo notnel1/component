@@ -15,7 +15,7 @@ class WebhookSignatureTest {
 
     @Test
     void acceptsOnlyTheRightSignature() throws Exception {
-        var props = new AppProperties(new AppProperties.Security(true), null,
+        var props = new AppProperties(new AppProperties.Security(true, true), null,
                 new AppProperties.GitHub("https://api.github.com", "", "s3cret", List.of(), List.of(), List.of()), null);
         var controller = new GitHubWebhookController(props, null, null);
         byte[] body = "{\"ref\":\"refs/heads/main\"}".getBytes(StandardCharsets.UTF_8);

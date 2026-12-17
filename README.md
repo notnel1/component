@@ -67,6 +67,7 @@ Everything is set by environment variables. In Kubernetes, the non-secret ones a
 | `DB_URL` | yes | `jdbc:postgresql://localhost:5432/component_report` | Postgres JDBC URL (RDS in AWS) |
 | `DB_USERNAME`, `DB_PASSWORD` | yes | `component_report` | Postgres login |
 | `SSO_ENABLED` | | `true` | Turn company SSO on or off |
+| `SSO_ENABLE_LOGIN` | | `true` | With SSO on: `true` makes everyone sign in before seeing anything; `false` lets anyone view, and asks for sign-in only to make changes (start a scan, edit product teams) |
 | `SSO_ISSUER_URI` | yes | | OpenID Connect issuer, e.g. `https://login.microsoftonline.com/<tenant>/v2.0` or your Okta URL |
 | `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET` | yes | | The registered SSO app. Redirect URI: `https://<host>/login/oauth2/code/sso` |
 | `AEM_AUTHOR_URL` | | | AEM author, e.g. `https://author-p123-e456.adobeaemcloud.com` |

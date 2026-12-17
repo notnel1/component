@@ -23,6 +23,8 @@ public class MeController {
         result.put("name", user.name());
         result.put("email", user.email());
         result.put("ssoEnabled", properties.security().enabled());
+        result.put("enableLogin", properties.security().enableLogin());
+        result.put("signedIn", CurrentUser.isSignedIn());
         result.put("aemAuthorUrl", properties.aem().authorUrl());
         return result;
     }

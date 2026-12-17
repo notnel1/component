@@ -34,6 +34,7 @@ management:
 app:
   security:
     enabled: ${SSO_ENABLED:true}
+    enable-login: ${SSO_ENABLE_LOGIN:true}   # false = viewing works without signing in
   aem:
     environment: ${AEM_ENVIRONMENT:prod}
     author-url: ${AEM_AUTHOR_URL:https://author-pXXXXX-eYYYYY.adobeaemcloud.com}

@@ -1,7 +1,7 @@
 import { NavLink, Outlet } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { LayoutGrid, Loader2, LogOut, RefreshCw, Users } from "lucide-react";
-import { api } from "@/lib/api";
+import { LayoutGrid, LogIn, Loader2, LogOut, RefreshCw, Users } from "lucide-react";
+import { api, SIGN_IN_URL } from "@/lib/api";
 import type { CurrentScan, Me } from "@/lib/types";
 import { timeAgo } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -54,7 +54,12 @@ export function AppShell() {
             ) : (
               <span title={scan.data?.lastSuccessAt ?? undefined}>Data as of {timeAgo(scan.data?.lastSuccessAt)}</span>
             )}
-            {me.data && (
+            {me.data?.ssoEnabled && !me.data.signedIn && (
+              <a href={SIGN_IN_URL} className="inline-flex items-center gap-1.5 font-medium hover:text-heading">
+                <LogIn className="size-4" /> Sign in
+              </a>
+            )}
+            {me.data && (!me.data.ssoEnabled || me.data.signedIn) && (
               <span className="hidden items-center gap-2 md:inline-flex">
                 <span className="font-medium text-heading">{me.data.name}</span>
                 {me.data.ssoEnabled && (

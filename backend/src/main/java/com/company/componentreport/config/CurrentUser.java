@@ -1,5 +1,6 @@
 package com.company.componentreport.config;
 
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
@@ -27,6 +28,14 @@ public final class CurrentUser {
             return new User(name != null ? name.toString() : user.getName(), email != null ? email.toString() : null);
         }
         return new User(auth.getName(), null);
+    }
+
+    /** True when a real person signed in through SSO (false for anonymous visitors and local dev). */
+    public static boolean isSignedIn() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null
+                && auth.isAuthenticated()
+                && !(auth instanceof AnonymousAuthenticationToken);
     }
 
     public static String label() {

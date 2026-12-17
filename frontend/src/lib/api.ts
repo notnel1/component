@@ -1,6 +1,9 @@
 // Small fetch wrapper for the Spring Boot API.
 // - Sends the CSRF token the backend puts in the XSRF-TOKEN cookie.
-// - On 401 (session expired), sends the browser to the company SSO login.
+// - On 401 (session expired, or a change made while browsing without signing in),
+//   sends the browser to the company SSO login.
+
+export const SIGN_IN_URL = "/oauth2/authorization/sso";
 
 export class ApiError extends Error {
   status: number;
@@ -31,7 +34,7 @@ async function request<T>(method: string, url: string, body?: unknown): Promise<
   });
 
   if (response.status === 401) {
-    window.location.href = "/oauth2/authorization/sso";
+    window.location.href = SIGN_IN_URL;
     throw new ApiError(401, "Signing in…");
   }
   if (!response.ok) {

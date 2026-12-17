@@ -2,6 +2,7 @@ package com.company.componentreport.config;
 
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
  * Everything the app needs to know about the outside world. Set these through
@@ -10,8 +11,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "app")
 public record AppProperties(Security security, Aem aem, GitHub github, Scan scan) {
 
-    /** enabled=false turns off SSO for local development only (everyone is "local-dev"). */
-    public record Security(boolean enabled) {}
+    /**
+     * enabled=false turns off SSO for local development only (everyone is "local-dev").
+     * enableLogin=false (with SSO on) lets people view the app without signing in; making
+     * changes (starting scans, editing product teams) still asks them to sign in.
+     */
+    public record Security(boolean enabled, @DefaultValue("true") boolean enableLogin) {}
 
     public record Aem(
             /** Environment label stored with every page, e.g. "prod". */
